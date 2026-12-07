@@ -138,18 +138,18 @@ public class GameState {
         }
         System.out.println(distance + " yard field goal attempt...");
         if (random.nextInt(100) < chance) {
-            System.out.println("It's good! " + possession.getName() + " scores 3.");
+            System.out.println("It's good! " + possession.getName() + " scores 3 points.");
             possession.addPoints(3);
             startDrive(otherTeam(), 25);
         } else {
-            System.out.println("No good! Turnover.");
+            System.out.println("The kick is no good! Turnover.");
             turnover();
         }
     }
 
     private void punt(Random random) {
         clockSeconds -= 15;
-        int yards = 35 + random.nextInt(16);   // 35 to 50 yards
+        int yards = 35 + random.nextInt(16); 
         int landing = fieldPosition + yards;
         System.out.println(possession.getName() + " punts " + yards + " yards.");
         if (landing >= 100) {
@@ -183,10 +183,9 @@ public class GameState {
         possession.addPoints(7);
         startDrive(otherTeam(), 25);
     }
-
-    // Other team gets the ball where the play ended
     private void turnover() {
         startDrive(otherTeam(), 100 - fieldPosition);
+        // Other team gets the ball where the play ended
     }
 
     private void startDrive(Team team, int position) {
@@ -215,9 +214,6 @@ public class GameState {
             }
         }
     }
-
-    // ----- Printing -----
-
     public void printStatus() {
         int minutes = clockSeconds / 60;
         int seconds = clockSeconds % 60;
@@ -246,6 +242,7 @@ public class GameState {
         if (fieldPosition <= 50) return "own " + fieldPosition;
         return "opp " + (100 - fieldPosition);
     }
+    // This is just for clarification on where the ball/field position is
 
     private String ordinal(int n) {
         switch (n) {
